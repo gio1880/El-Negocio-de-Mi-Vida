@@ -78,20 +78,249 @@ const phases = [
 ];
 
 const purchases = [
-  ["Trailer or food truck", "Vehicle", "CRITICAL", 25000],
-  ["Espresso machine", "Coffee equipment", "CRITICAL", 6500],
-  ["Commercial grinder", "Coffee equipment", "HIGH", 1200],
-  ["Water filtration system", "Buildout", "HIGH", 650],
-  ["Fresh and grey water tanks", "Buildout", "HIGH", 900],
-  ["Refrigeration", "Cold storage", "HIGH", 1800],
-  ["Generator or power setup", "Power", "HIGH", 2200],
-  ["POS reader and stand", "Payments", "HIGH", 350],
-  ["Launch cups, lids, sleeves", "Supplies", "HIGH", 700],
-  ["Coffee beans and matcha", "Inventory", "HIGH", 500],
-  ["Syrups and milks", "Inventory", "MEDIUM", 400],
-  ["Napkins, straws, gloves, cleaning supplies", "Supplies", "MEDIUM", 350],
-  ["Logo and signage", "Brand", "MEDIUM", 1200],
-  ["Commissary/storage deposit", "Compliance", "HIGH", 1500]
+  {
+    item: "Trailer or food truck",
+    category: "Vehicle",
+    priority: "CRITICAL",
+    estimatedCost: 25000,
+    vendor: "Used concession trailer / local builder",
+    sourceUrl: "https://nyc-business.nyc.gov/nycbusiness/wizard",
+    notes: "Recommendation: prove the menu and private-location path before buying. Compare used concession trailer, custom trailer build, and food truck. Confirm NYC permit/inspection path, plumbing, power, ventilation, service window, parking, insurance, and whether a tow vehicle is available."
+  },
+  {
+    item: "Espresso machine",
+    category: "Coffee equipment",
+    priority: "CRITICAL",
+    estimatedCost: 6600,
+    vendor: "La Marzocco Linea Mini",
+    sourceUrl: "https://lamarzoccousa.com/home-products/espresso-machines/linea-mini/",
+    notes: "Recommendation: La Marzocco Linea Mini if Jessica wants a premium compact machine that feels credible for a small trailer/pop-up. It is expensive, but durable and compact. Confirm water, power, warranty, service access, and whether expected volume needs a true commercial multi-group machine."
+  },
+  {
+    item: "Espresso machine - higher volume option",
+    category: "Coffee equipment",
+    priority: "HIGH",
+    estimatedCost: 8500,
+    vendor: "Nuova Simonelli Appia Life",
+    sourceUrl: "https://nuovasimonelli.com/en/machine/appia-life-2/",
+    notes: "Recommendation: look at Appia Life if the cafe expects heavier lines or wants a more traditional commercial workflow. Nuova Simonelli describes it as productive, reliable, and designed for consistency. Confirm dimensions, 220V requirements, generator sizing, and local service."
+  },
+  {
+    item: "Commercial grinder",
+    category: "Coffee equipment",
+    priority: "HIGH",
+    estimatedCost: 2500,
+    vendor: "Mahlkonig E65S",
+    sourceUrl: "https://www.mahlkoenig.us/products/e65s",
+    notes: "Recommendation: Mahlkonig E65S for a polished cafe setup. It is built for coffee shops/restaurants and supports multiple programmed recipes. Good if consistency and speed matter more than saving upfront."
+  },
+  {
+    item: "Espresso grinder - value commercial",
+    category: "Coffee equipment",
+    priority: "HIGH",
+    estimatedCost: 1300,
+    vendor: "Mazzer Super Jolly V Pro",
+    sourceUrl: "https://www.mazzer.com/en/product/super-jolly-v-pro/",
+    notes: "Recommendation: Mazzer Super Jolly V Pro is a strong lower-cost commercial grinder to compare. Mazzer positions it for small to medium cafes needing reliability and consistent results. Great research target before buying used."
+  },
+  {
+    item: "Water filtration system",
+    category: "Buildout",
+    priority: "HIGH",
+    estimatedCost: 650,
+    vendor: "BWT bestmax",
+    sourceUrl: "https://www.bwt-wam.com/en-us/products/filterkerzen/bwt-bestmax/",
+    notes: "Recommendation: BWT bestmax or a similar espresso-specific filtration system. Water quality protects the espresso machine from scale and affects flavor. Have water tested before sizing the cartridge."
+  },
+  {
+    item: "Fresh and grey water tanks",
+    category: "Buildout",
+    priority: "HIGH",
+    estimatedCost: 900,
+    vendor: "Concession trailer supplier",
+    sourceUrl: "https://www.nyc.gov/site/doh/business/food-operators/mobile-and-temporary-food-vendors.page",
+    notes: "Recommendation: buy tanks only after confirming NYC mobile unit requirements and the final trailer layout. Track fresh water capacity, grey water capacity, pump, drain access, winterization, and easy cleaning."
+  },
+  {
+    item: "Refrigeration",
+    category: "Cold storage",
+    priority: "HIGH",
+    estimatedCost: 1800,
+    vendor: "Avantco 27-36 inch undercounter",
+    sourceUrl: "https://www.avantcorefrigeration.com/product/178zuc27rhc/",
+    notes: "Recommendation: Avantco front-breathing undercounter refrigerator is a practical budget-friendly commercial option to compare. It has ETL sanitation/electrical certifications and 115V plug. Confirm dimensions, ventilation, and trailer heat load."
+  },
+  {
+    item: "Generator or power setup",
+    category: "Power",
+    priority: "HIGH",
+    estimatedCost: 5000,
+    vendor: "Honda EU7000iS",
+    sourceUrl: "https://powerequipment.honda.com/generators/models/eu7000is",
+    notes: "Recommendation: Honda EU7000iS is expensive but known for quiet inverter power and is rated 7000W 120/240V. Do not buy until every machine's wattage/amps are listed and an electrician confirms generator size, grounding, ventilation, and CO safety."
+  },
+  {
+    item: "POS reader and stand",
+    category: "Payments",
+    priority: "HIGH",
+    estimatedCost: 75,
+    vendor: "Square Contactless and Chip Reader",
+    sourceUrl: "https://squareup.com/us/en/hardware/contactless-chip-reader",
+    notes: "Recommendation: start with Square Reader for contactless/chip if she wants simple mobile payments. Square says it accepts chip cards, contactless cards, Apple Pay, and Google Pay, and supports offline payments for up to 24 hours on current hardware."
+  },
+  {
+    item: "POS reader - advanced option",
+    category: "Payments",
+    priority: "MEDIUM",
+    estimatedCost: 299,
+    vendor: "Stripe Reader S700",
+    sourceUrl: "https://stripe.com/terminal/s700",
+    notes: "Recommendation: Stripe Reader S700 is better if you later want custom checkout software. Stripe lists EMV, contactless, digital wallets, Wi-Fi, offline mode, and on-reader tipping/customer input. Square is easier for day one."
+  },
+  {
+    item: "Launch cups, lids, sleeves",
+    category: "Supplies",
+    priority: "HIGH",
+    estimatedCost: 450,
+    vendor: "WebstaurantStore / Choice / EcoChoice",
+    sourceUrl: "https://www.webstaurantstore.com/589/paper-hot-cups.html",
+    notes: "Recommendation: order a sample kit first. Start with 8 oz, 12 oz, and 16 oz hot cups, matching lids, and sleeves. Test lid fit, cup strength, hand feel, and whether the cup looks good with stickers before buying cases."
+  },
+  {
+    item: "Compostable cup option",
+    category: "Supplies",
+    priority: "MEDIUM",
+    estimatedCost: 700,
+    vendor: "World Centric",
+    sourceUrl: "https://store.worldcentric.com/store/cups-and-lids/paper-hot-and-cold-cups",
+    notes: "Recommendation: World Centric is worth comparing if the brand wants a sustainability angle. Confirm local commercial composting reality and test durability, lid fit, and cost per drink before committing."
+  },
+  {
+    item: "Coffee beans and matcha",
+    category: "Inventory",
+    priority: "HIGH",
+    estimatedCost: 350,
+    vendor: "Partners Coffee",
+    sourceUrl: "https://www.partnerscoffee.com/",
+    notes: "Recommendation: test Partners Coffee first because it is Brooklyn-based and approachable. Try a reliable espresso blend plus one seasonal single-origin. For matcha, compare Kettl and Jade Leaf. Ask about wholesale minimums, training, delivery, and whether they can help dial in espresso."
+  },
+  {
+    item: "Coffee beans - premium local option",
+    category: "Inventory",
+    priority: "HIGH",
+    estimatedCost: 400,
+    vendor: "Devocion",
+    sourceUrl: "https://www.devocion.com/",
+    notes: "Recommendation: Devocion is a strong brand fit if Jessica wants a premium Colombian specialty story. Their site emphasizes fast origin-to-cup freshness. Test espresso performance with milk and iced drinks, not just black coffee."
+  },
+  {
+    item: "Coffee beans - wholesale support option",
+    category: "Inventory",
+    priority: "MEDIUM",
+    estimatedCost: 400,
+    vendor: "Stumptown Wholesale",
+    sourceUrl: "https://www.stumptowncoffee.com/pages/wholesale",
+    notes: "Recommendation: Stumptown is useful to compare because their wholesale program offers coffee-program support and cold brew options. Ask about training, equipment support, cold brew concentrate/kegs, and small-account minimums."
+  },
+  {
+    item: "Coffee beans - cafe program option",
+    category: "Inventory",
+    priority: "MEDIUM",
+    estimatedCost: 400,
+    vendor: "La Colombe Wholesale",
+    sourceUrl: "https://www.lacolombe.com/pages/wholesale",
+    notes: "Recommendation: La Colombe is a recognizable wholesale option with cafe training/support. Compare price, minimum orders, brand fit, and whether Jessica wants a big-name roaster or a more local independent feel."
+  },
+  {
+    item: "Matcha - premium cafe option",
+    category: "Inventory",
+    priority: "HIGH",
+    estimatedCost: 250,
+    vendor: "Kettl Tea Wholesale",
+    sourceUrl: "https://kettl.co/pages/wholesale",
+    notes: "Recommendation: Kettl is a strong premium matcha/tea partner to explore. They offer matcha, tea ware, training, and education for wholesale. Best if matcha becomes a signature drink, not an afterthought."
+  },
+  {
+    item: "Matcha - accessible starter option",
+    category: "Inventory",
+    priority: "MEDIUM",
+    estimatedCost: 150,
+    vendor: "Jade Leaf Matcha",
+    sourceUrl: "https://www.jadeleafmatcha.com/",
+    notes: "Recommendation: Jade Leaf is easier to source for early recipe testing. Use unsweetened matcha for Jessica's real menu tests so she controls sweetness and can compare milk/syrup combinations."
+  },
+  {
+    item: "Syrups and milks",
+    category: "Inventory",
+    priority: "HIGH",
+    estimatedCost: 180,
+    vendor: "Monin",
+    sourceUrl: "https://www.monin.com/us/",
+    notes: "Recommendation: start testing Monin vanilla, caramel, lavender, and seasonal flavors, plus whole milk and oat milk. Monin is a common cafe syrup brand and tends to taste more polished. Track cost per pump and customer favorite flavors."
+  },
+  {
+    item: "Syrups - budget/common option",
+    category: "Inventory",
+    priority: "MEDIUM",
+    estimatedCost: 150,
+    vendor: "Torani Puremade",
+    sourceUrl: "https://www.torani.com/products/category/puremade-syrups.html",
+    notes: "Recommendation: Torani Puremade is easy to buy and has many coffeehouse flavors. Compare against Monin in blind taste tests. Pick only 2-3 launch syrups so the trailer stays fast and simple."
+  },
+  {
+    item: "Syrups - French premium option",
+    category: "Inventory",
+    priority: "LOW",
+    estimatedCost: 180,
+    vendor: "1883 Maison Routin",
+    sourceUrl: "https://www.1883.com/en/product/1883-coffee-syrup/",
+    notes: "Recommendation: 1883 is worth testing for a premium flavor profile or signature drink. Do not overbuy at launch; one standout syrup can make the menu feel special without slowing service."
+  },
+  {
+    item: "Milk and alt-milk launch set",
+    category: "Inventory",
+    priority: "HIGH",
+    estimatedCost: 250,
+    vendor: "Local dairy / Oatly / Califia / Minor Figures",
+    sourceUrl: "https://www.baristainstitute.com/blog/jori-korhonen/january-2022/test-what-best-plant-based-milk-coffee",
+    notes: "Recommendation: test whole milk plus oat milk first. Add almond only if survey demand is strong. Test steaming, iced separation, sweetness, cost, and how each pairs with matcha."
+  },
+  {
+    item: "Food storage containers",
+    category: "Supplies",
+    priority: "MEDIUM",
+    estimatedCost: 180,
+    vendor: "Cambro",
+    sourceUrl: "https://www.cambro.com/products/food-storage",
+    notes: "Recommendation: Cambro containers are a restaurant standard for syrups, powders, backups, and dry goods. Buy a small set of 2 qt, 4 qt, and 6 qt containers with matching lids after the trailer storage layout is known."
+  },
+  {
+    item: "Napkins, straws, gloves, cleaning supplies",
+    category: "Supplies",
+    priority: "HIGH",
+    estimatedCost: 350,
+    vendor: "Restaurant supply store",
+    sourceUrl: "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+    notes: "Recommendation: include sanitizer test strips, food-safe sanitizer, gloves, paper towels, trash bags, thermometer, espresso machine cleaner, grinder brush, microfiber towels, and labeled spray bottles. Confirm NYC inspection expectations."
+  },
+  {
+    item: "Logo and signage",
+    category: "Brand",
+    priority: "MEDIUM",
+    estimatedCost: 1200,
+    vendor: "Local designer / Canva / sign shop",
+    sourceUrl: "https://www.canva.com/brand/",
+    notes: "Recommendation: keep first branding simple: logo, colors, menu board, trailer sign, cup stickers, and Instagram templates. Do not spend heavily until the name and menu are validated."
+  },
+  {
+    item: "Commissary/storage deposit",
+    category: "Compliance",
+    priority: "HIGH",
+    estimatedCost: 1500,
+    vendor: "NYC commissary / shared commercial kitchen",
+    sourceUrl: "https://www.nyc.gov/site/doh/business/food-operators/mobile-and-temporary-food-vendors.page",
+    notes: "Recommendation: research commissaries or shared commercial kitchens early. Ask about mobile unit support, storage, water fill/grey water disposal, overnight parking, documentation, and monthly cost."
+  }
 ];
 
 const recipes = [
@@ -150,15 +379,20 @@ async function main() {
     }
   }
 
-  if ((await prisma.purchase.count()) === 0) {
-    await prisma.purchase.createMany({
-      data: purchases.map(([item, category, priority, estimatedCost]) => ({
-        item,
-        category,
-        priority,
-        estimatedCost
-      }))
-    });
+  for (const purchase of purchases) {
+    await upsertByFirst(
+      prisma.purchase,
+      { item: purchase.item },
+      {
+        item: purchase.item,
+        category: purchase.category,
+        priority: purchase.priority,
+        estimatedCost: purchase.estimatedCost,
+        vendor: purchase.vendor,
+        sourceUrl: purchase.sourceUrl,
+        notes: purchase.notes
+      }
+    );
   }
 
   if ((await prisma.recipe.count()) === 0) {

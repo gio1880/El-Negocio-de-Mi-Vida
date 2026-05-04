@@ -20,6 +20,7 @@ import {
   ShieldCheck,
   ShoppingBag,
   Sparkles,
+  SwatchBook,
   Trash2
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -28,6 +29,49 @@ import { api } from "./api.js";
 const statuses = ["TODO", "IN_PROGRESS", "DONE", "BLOCKED"];
 const priorities = ["LOW", "MEDIUM", "HIGH", "CRITICAL"];
 const purchaseStatuses = ["RESEARCH", "QUOTED", "ORDERED", "BOUGHT", "SKIPPED"];
+
+const brandConcepts = [
+  {
+    name: "City Garden",
+    vibe: "Fresh, calm, NYC pop-up energy",
+    palette: ["#2f7d68", "#f7f1e8", "#d7a86e", "#22302b"],
+    cup: "garden",
+    logoText: "JESSICA'S",
+    notes: "Best if she wants matcha, oat lattes, and a soft neighborhood feel. The green anchors the brand, while warm tan keeps it cafe-like.",
+    prompt:
+      "Use case: product-mockup. Asset type: portable cafe cup design concept. Primary request: create a premium disposable coffee cup mockup for a NYC portable trailer cafe named \"Jessica's\". Style/medium: modern realistic product mockup, clean studio lighting. Color palette: deep botanical green, warm cream, soft caramel tan, charcoal. Design details: minimal arched logo badge, tiny leaf accents, subtle NYC neighborhood cafe feeling, elegant but approachable. Composition/framing: one hot cup and one iced cup side by side on a warm neutral background. Text (verbatim): \"JESSICA'S\" and \"portable cafe\". Avoid: clutter, fake brand names, misspelled text, overly luxury look, cartoon style."
+  },
+  {
+    name: "Espresso Rose",
+    vibe: "Warm, romantic, boutique latte cart",
+    palette: ["#9c5a3c", "#fff5ed", "#c97b79", "#3b2a24"],
+    cup: "rose",
+    logoText: "CAFECITO",
+    notes: "Best if she wants a cozy, feminine brand with vanilla lattes, brown sugar drinks, and seasonal specials.",
+    prompt:
+      "Use case: product-mockup. Asset type: coffee cup branding concept. Primary request: create a beautiful cup design for a small portable cafe trailer with a warm romantic coffee brand. Style/medium: realistic product photography mockup. Color palette: terracotta, blush rose, cream, espresso brown. Design details: simple wordmark, small hand-drawn coffee flower icon, tasteful curved label, premium but friendly. Composition/framing: hot paper cup with sleeve, iced clear cup, and napkin on a simple cafe counter. Text (verbatim): \"CAFECITO\" and \"coffee + matcha\". Avoid: busy patterns, luxury perfume look, dark background, misspelled text."
+  },
+  {
+    name: "Matcha Window",
+    vibe: "Clean, bright, matcha-forward",
+    palette: ["#7b9f57", "#f8f4e8", "#f1c85b", "#1f2523"],
+    cup: "matcha",
+    logoText: "MATCHA WINDOW",
+    notes: "Best if matcha becomes the signature. It feels sunny and easy to recognize from a sidewalk or market booth.",
+    prompt:
+      "Use case: product-mockup. Asset type: matcha cafe cup design. Primary request: create a fresh brand mockup for a portable matcha and coffee trailer. Style/medium: clean modern product mockup, soft daylight. Color palette: matcha green, cream, soft golden yellow, ink black. Design details: simple square service-window logo, minimal sun mark, clear cup with iced matcha latte, hot cup with sleeve. Composition/framing: two cups in front of a tiny trailer service window suggestion, not a full vehicle. Text (verbatim): \"MATCHA WINDOW\" and \"coffee • matcha\". Avoid: overly Japanese stereotypes, clutter, neon colors, misspelled text."
+  },
+  {
+    name: "Corner Cup",
+    vibe: "Urban, simple, repeatable",
+    palette: ["#375f8f", "#f6f0e6", "#e2a84b", "#262b2f"],
+    cup: "corner",
+    logoText: "CORNER CUP",
+    notes: "Best if she wants the trailer to feel like a reliable daily stop: commuters, office workers, and private lots near busy corners.",
+    prompt:
+      "Use case: product-mockup. Asset type: urban coffee truck cup design concept. Primary request: create a simple modern coffee cup mockup for a NYC portable cafe called \"Corner Cup\". Style/medium: realistic product mockup with practical small-business branding. Color palette: muted blue, cream, golden accent, charcoal. Design details: bold readable wordmark, small corner-street icon, clean cup sleeve, minimal menu sticker. Composition/framing: hot cup, iced latte cup, and small kraft pastry bag on a light counter. Text (verbatim): \"CORNER CUP\" and \"portable coffee\". Avoid: corporate chain feel, clutter, misspelled text, overly dark scene."
+  }
+];
 
 const emptyRecords = {
   tasks: {
@@ -583,6 +627,74 @@ function ResourceSection({ title, eyebrow, icon: Icon, resource, records, phases
   );
 }
 
+function BrandingSection() {
+  const [copied, setCopied] = useState("");
+
+  async function copyPrompt(concept) {
+    await navigator.clipboard.writeText(concept.prompt);
+    setCopied(concept.name);
+    window.setTimeout(() => setCopied(""), 1800);
+  }
+
+  return (
+    <section className="section-block branding-section">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">Visual direction</p>
+          <h2>
+            <SwatchBook />
+            Branding colors and cups
+          </h2>
+        </div>
+      </div>
+      <p className="section-intro">
+        These are starter directions Jessica can react to before paying for a logo. Each card includes colors,
+        a quick cup mockup, and a prompt you can paste into ChatGPT image generation for polished variations.
+      </p>
+
+      <div className="brand-grid">
+        {brandConcepts.map((concept) => (
+          <article className={`brand-card ${concept.cup}`} key={concept.name}>
+            <div className="cup-stage" aria-label={`${concept.name} cup mockup`}>
+              <div className="hot-cup">
+                <div className="cup-lid" />
+                <div className="cup-body">
+                  <span>{concept.logoText}</span>
+                  <small>portable cafe</small>
+                </div>
+              </div>
+              <div className="iced-cup">
+                <div className="straw" />
+                <div className="ice" />
+                <span>{concept.logoText.slice(0, 2)}</span>
+              </div>
+            </div>
+
+            <div className="brand-copy">
+              <p className="eyebrow">{concept.vibe}</p>
+              <h3>{concept.name}</h3>
+              <div className="swatches">
+                {concept.palette.map((color) => (
+                  <span key={color} style={{ backgroundColor: color }} title={color} />
+                ))}
+              </div>
+              <p>{concept.notes}</p>
+              <div className="prompt-box">
+                <strong>Image prompt</strong>
+                <p>{concept.prompt}</p>
+              </div>
+              <button className="secondary-button" type="button" onClick={() => copyPrompt(concept)}>
+                <ClipboardList />
+                {copied === concept.name ? "Copied" : "Copy prompt"}
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function AppShell({ user, onLogout }) {
   const [dashboard, setDashboard] = useState(null);
   const [records, setRecords] = useState({});
@@ -657,6 +769,7 @@ function AppShell({ user, onLogout }) {
       ["recipes", "Recipes", BookOpen],
       ["licenses", "Licenses", ShieldCheck],
       ["locations", "Locations", MapPin],
+      ["branding", "Branding", SwatchBook],
       ["notes", "Notes", NotebookPen]
     ],
     []
@@ -778,6 +891,7 @@ function AppShell({ user, onLogout }) {
             onDelete={remove}
           />
         ) : null}
+        {tab === "branding" ? <BrandingSection /> : null}
         {tab === "notes" ? (
           <ResourceSection
             title="Notes"
