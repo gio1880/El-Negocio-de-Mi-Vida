@@ -628,6 +628,15 @@ function AppShell({ user, onLogout }) {
   }
 
   async function toggleTask(task) {
+    const isDone = task.status === "DONE";
+    const confirmed = window.confirm(
+      isDone
+        ? `Move "${task.title}" back to not completed?`
+        : `Mark "${task.title}" as completed? Only confirm if Jessica has actually finished this step.`
+    );
+
+    if (!confirmed) return;
+
     await save("tasks", {
       ...normalizeRecord(task),
       phaseId: task.phaseId || task.phase?.id,
