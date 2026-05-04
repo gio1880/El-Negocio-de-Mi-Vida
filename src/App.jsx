@@ -331,7 +331,7 @@ function Dashboard({ data, onToggle }) {
               <button className="action-item" key={task.id} type="button" onClick={() => onToggle(task)}>
                 <span className={`priority ${task.priority.toLowerCase()}`}>{formatLabel(task.priority)}</span>
                 <strong>{task.title}</strong>
-                <small>{task.phase.title} · {task.category}</small>
+                <small>{task.phase.title} - {task.category}</small>
               </button>
             ))}
           </div>
@@ -484,17 +484,17 @@ function ResourceCard({ resource, record, onEdit, onDelete, onToggle }) {
         <p>{record.description || record.notes || record.body || record.ingredients}</p>
         {resource === "purchases" ? (
           <p className="money-line">
-            {formatMoney(record.estimatedCost)} estimated · {formatMoney(record.actualCost)} spent
+            {formatMoney(record.estimatedCost)} estimated - {formatMoney(record.actualCost)} spent
           </p>
         ) : null}
         {resource === "recipes" ? (
           <p className="money-line">
-            {formatMoney(record.menuPrice)} menu · {formatMoney(record.costPerDrink)} cost
+            {formatMoney(record.menuPrice)} menu - {formatMoney(record.costPerDrink)} cost
           </p>
         ) : null}
         {resource === "locations" ? (
           <p className="money-line">
-            {record.borough} · {formatMoney(record.rentOrFee)} fee · {record.powerAvailable ? "power" : "no power noted"} ·{" "}
+            {record.borough} - {formatMoney(record.rentOrFee)} fee - {record.powerAvailable ? "power" : "no power noted"} -{" "}
             {record.waterAvailable ? "water" : "no water noted"}
           </p>
         ) : null}
@@ -702,6 +702,9 @@ function AppShell({ user, onLogout }) {
             <CalendarDays />
             {new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
           </div>
+          <button className="mobile-signout" type="button" onClick={logout} title="Sign out">
+            <LogOut />
+          </button>
         </header>
 
         {tab === "dashboard" ? <Dashboard data={dashboard} onToggle={toggleTask} /> : null}

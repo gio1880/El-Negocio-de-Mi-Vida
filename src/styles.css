@@ -14,6 +14,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 button,
@@ -298,6 +299,18 @@ textarea:focus {
   gap: 8px;
   min-height: 42px;
   padding: 10px 12px;
+}
+
+.mobile-signout {
+  align-items: center;
+  background: #fffaf2;
+  border: 1px solid #e6d9c7;
+  border-radius: 8px;
+  color: #53615b;
+  display: none;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
 }
 
 .hero {
@@ -668,20 +681,58 @@ textarea:focus {
   }
 
   .sidebar {
+    border-top: 1px solid rgba(255, 250, 242, 0.14);
+    bottom: 0;
+    box-shadow: 0 -14px 34px rgba(34, 48, 43, 0.18);
+    left: 0;
     min-height: auto;
-    position: static;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    position: fixed;
+    right: 0;
+    top: auto;
+    z-index: 20;
+  }
+
+  .sidebar-brand,
+  .logout-button {
+    display: none;
   }
 
   .sidebar nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+    gap: 6px;
+    grid-auto-columns: minmax(74px, 1fr);
+    grid-auto-flow: column;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 2px;
+    scrollbar-width: none;
   }
 
-  .logout-button {
-    margin-top: 0;
+  .sidebar nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar nav button {
+    align-items: center;
+    border-radius: 8px;
+    flex-direction: column;
+    font-size: 0.68rem;
+    gap: 4px;
+    justify-content: center;
+    min-height: 58px;
+    padding: 7px 6px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .sidebar nav button svg {
+    height: 20px;
+    width: 20px;
   }
 
   .content {
-    padding: 18px;
+    padding: 18px 14px 96px;
   }
 
   .topbar,
@@ -692,13 +743,59 @@ textarea:focus {
     grid-template-columns: 1fr;
   }
 
-  .topbar,
+  .topbar {
+    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-bottom: 16px;
+  }
+
+  .topbar .eyebrow {
+    margin-bottom: 4px;
+  }
+
+  .topbar h1 {
+    font-size: 1.45rem;
+    line-height: 1.1;
+  }
+
+  .date-chip {
+    display: none;
+  }
+
+  .mobile-signout {
+    display: inline-flex;
+  }
+
   .section-heading {
-    flex-direction: column;
+    align-items: center;
+    flex-direction: row;
   }
 
   .hero-meter {
-    max-width: 170px;
+    max-width: 118px;
+  }
+
+  .hero {
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .hero-meter span {
+    font-size: 1.45rem;
+  }
+
+  .hero-meter small {
+    font-size: 0.72rem;
   }
 
   .stats-grid,
@@ -710,24 +807,131 @@ textarea:focus {
   .resource-actions {
     flex-wrap: wrap;
   }
+
+  .two-column {
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .stats-grid {
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 14px;
+  }
+
+  .stat-card {
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .stat-card strong {
+    font-size: 1.1rem;
+  }
+
+  .stat-card span,
+  .stat-card small {
+    font-size: 0.72rem;
+  }
+
+  .section-block {
+    margin-bottom: 14px;
+  }
+
+  .resource-card {
+    gap: 12px;
+  }
+
+  .resource-actions {
+    justify-content: flex-start;
+  }
+
+  .icon-button {
+    height: 42px;
+    width: 42px;
+  }
 }
 
 @media (max-width: 520px) {
+  .login-shell,
+  .loading-shell {
+    align-items: stretch;
+    padding: 14px;
+  }
+
   .login-panel {
-    padding: 24px;
+    align-self: center;
+    padding: 24px 18px;
   }
 
-  .sidebar nav {
-    grid-template-columns: 1fr;
+  .login-panel h1 {
+    font-size: 1.75rem;
   }
 
-  h1,
-  .topbar h1 {
-    font-size: 1.65rem;
+  .login-copy {
+    font-size: 0.95rem;
+    margin-bottom: 22px;
   }
 
   .hero,
   .section-block {
-    padding: 16px;
+    padding: 14px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 104px;
+  }
+
+  .eyebrow {
+    font-size: 0.68rem;
+  }
+
+  h2 {
+    font-size: 1.05rem;
+  }
+
+  .secondary-button {
+    min-height: 38px;
+    padding: 8px 10px;
+  }
+
+  .action-item,
+  .task-row,
+  .note-item,
+  .resource-card {
+    padding: 12px;
+  }
+
+  .phase-card {
+    padding: 14px;
+  }
+
+  .phase-card p,
+  .resource-main p,
+  .note-item p {
+    font-size: 0.92rem;
+  }
+
+  .record-form {
+    padding: 12px;
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 390px) {
+  .content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-meter {
+    justify-self: start;
   }
 }
