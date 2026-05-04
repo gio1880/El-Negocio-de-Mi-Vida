@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: jessicas-portable-cafe-planner
+    env: node
+    plan: starter
+    buildCommand: npm install && npm run build && npm run db:push && npm run db:seed
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: jessicas-cafe-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: jessicas-cafe-db
+    plan: starter

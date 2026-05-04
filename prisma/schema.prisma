@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Status {
+  TODO
+  IN_PROGRESS
+  DONE
+  BLOCKED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum PurchaseStatus {
+  RESEARCH
+  QUOTED
+  ORDERED
+  BOUGHT
+  SKIPPED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Phase {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  color       String
+  sortOrder   Int
+  tasks       Task[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  title       String
+  description String
+  category    String
+  status      Status    @default(TODO)
+  priority    Priority  @default(MEDIUM)
+  dueDate     DateTime?
+  completedAt DateTime?
+  sourceUrl   String?
+  notes       String?
+  phaseId     String
+  phase       Phase     @relation(fields: [phaseId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Purchase {
+  id            String         @id @default(cuid())
+  item          String
+  category      String
+  priority      Priority       @default(MEDIUM)
+  status        PurchaseStatus @default(RESEARCH)
+  estimatedCost Decimal        @default(0) @db.Decimal(10, 2)
+  actualCost    Decimal        @default(0) @db.Decimal(10, 2)
+  vendor        String?
+  sourceUrl     String?
+  notes         String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Recipe {
+  id          String   @id @default(cuid())
+  name        String
+  category    String
+  ingredients String
+  steps       String
+  servingSize String
+  menuPrice   Decimal  @default(0) @db.Decimal(10, 2)
+  costPerDrink Decimal @default(0) @db.Decimal(10, 2)
+  allergens   String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model LicenseItem {
+  id          String   @id @default(cuid())
+  title       String
+  agency      String
+  description String
+  status      Status   @default(TODO)
+  priority    Priority @default(HIGH)
+  dueDate     DateTime?
+  sourceUrl   String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model LocationLead {
+  id                String   @id @default(cuid())
+  name              String
+  borough           String
+  contactName       String?
+  contactInfo       String?
+  locationType      String
+  permissionStatus  Status   @default(TODO)
+  rentOrFee         Decimal  @default(0) @db.Decimal(10, 2)
+  powerAvailable    Boolean  @default(false)
+  waterAvailable    Boolean  @default(false)
+  targetDate        DateTime?
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  tag       String
+  pinned    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
